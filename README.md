@@ -2,19 +2,24 @@
 
 Download the guest reviews of any hotel on Priceline as JSON, CSV or Excel, with liked and disliked remarks in separate fields.
 
+Priceline is a US online travel agency for hotels, flights and rental cars.
+
 These examples use the [Priceline Reviews Scraper](https://apify.com/knagymate/priceline-reviews-scraper), a hosted Actor on Apify. You need a free Apify account and an API token; you don't have to host anything. The repository holds client examples only, the Actor itself runs on Apify.
 
 > **Disclosure:** I am the author and maintainer of this Actor. This project is independent and is not affiliated with or endorsed by Priceline.
 
 ## What you get
 
-- Guest score from 1 to 10, review text, and what the guest liked and disliked in two separate fields
-- Traveler type as a label and as a code (`COUPLE`, `SOLO`, `BUSINESS`, `FAMILY_WITH_TEENS`...), review month and reviewer location (mostly a country code, sometimes a US city and state)
-- Hotel averages on every row: overall, cleanliness, staff and location score, and the number of reviews
-- Filters for score, traveler type and season, which can be combined
-- Sort by newest, highest or lowest score, and stop at a cutoff month for scheduled runs
+- **Guest score** from 1 to 10 and the review text (`score`, `genericText`)
+- **What the guest liked and disliked** in two separate fields (`positiveRemark`, `negativeRemark`)
+- **Traveler type** as a label and as a code such as `COUPLE`, `SOLO` or `BUSINESS`, or `UNKNOWN` when Priceline gives none (`reviewerType`, `reviewerTypeCode`)
+- **Review month and reviewer location**, mostly a country code, sometimes a US city and state (`entryDate`, `reviewerLocation`)
+- **Hotel averages on every row**: overall, cleanliness, staff and location score, and the number of reviews (`hotelOverallScore`, `hotelReviewCount`)
+- **Filters** for score, traveler type and season, which can be combined (`minScore`, `maxScore`, `travelerTypes`, `timeOfYear`)
+- **Sorting** by newest, highest or lowest score (`sortBy`)
+- **Cutoff month** for scheduled runs (`cutoffDate`)
 
-All fields are described in [FIELDS.md](FIELDS.md). [sample/sample.csv](sample/sample.csv) has 60 real rows. Names, locations and review IDs are left out, and long texts are shortened.
+[FIELDS.md](FIELDS.md) describes every input and output field, with types, defaults and allowed values. [sample/sample.csv](sample/sample.csv) has 60 real rows. Names, locations and review IDs are left out, and long texts are shortened.
 
 ## Who it is for
 
@@ -97,21 +102,9 @@ python to_csv.py <dataset ID> results.csv
 python to_csv.py <dataset ID> results.xlsx
 ```
 
-## What it costs
-
-You pay per result plus a small start fee. ~1,000 reviews ≈ $3.02 on the Free plan.
-
-| Results | Free plan | Gold plan and above, about |
-|---|---|---|
-| 50 reviews | $0.17 | $0.10 |
-| 1,000 reviews | $3.02 | $2.00 |
-| 10,000 reviews | $30.02 | $20.00 |
-
-Prices as of December 2026; the [Store page](https://apify.com/knagymate/priceline-reviews-scraper) always shows the current ones. The examples stop at 50 reviews, and the quick start scripts also set a $0.50 limit per run.
-
 ## Use cases
 
-Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own.
+Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own. Every example stops at 50 reviews or fewer.
 
 | Use case | What it does | Input | Store |
 |---|---|---|---|
@@ -121,6 +114,13 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 | Family reviews from the summer | Only reviews by families with teens or young children, written from June to August of any year. | [family-summer-reviews.json](examples/family-summer-reviews.json) | [Run it](https://apify.com/knagymate/priceline-reviews-scraper) |
 | See what business travelers think | The newest reviews by business travelers only. Change the code to `SOLO`, `COUPLE` or `GROUP` to compare guests. | [business-travelers.json](examples/business-travelers.json) | [Run it](https://apify.com/knagymate/priceline-reviews-scraper) |
 | Collect the best reviews | The highest scores first. Read `positiveRemark` to see what guests praise. | [best-reviews.json](examples/best-reviews.json) | [Run it](https://apify.com/knagymate/priceline-reviews-scraper) |
+
+## Integrations
+
+- **Make, Zapier and n8n**: send new reviews to Google Sheets, Slack or your CRM, for example every `score` of 4 or lower.
+- **Apify API**: start one run per hotel from your own code, as in the scripts above.
+- **Webhooks**: notify your own system when a run finishes.
+- **AI agents**: let an assistant read hotel reviews through the [Apify MCP server](https://mcp.apify.com).
 
 ## FAQ
 
@@ -144,6 +144,10 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 - [Hotwire Reviews Scraper](https://apify.com/knagymate/hotwire-reviews-scraper): hotel reviews from Hotwire.
 - [Agoda Reviews Scraper](https://apify.com/knagymate/fast-agoda-reviews-scraper): guest reviews of Agoda hotels and apartments.
 - [Trip.com & Ctrip Reviews Scraper](https://apify.com/knagymate/trip-com-reviews-scraper): hotel reviews from Trip.com and Ctrip.
+
+## Support
+
+Found a bug or need another field? Open an issue on the [Issues tab of the Actor](https://apify.com/knagymate/priceline-reviews-scraper/issues). The [Store page](https://apify.com/knagymate/priceline-reviews-scraper) also shows the current price.
 
 ## License
 
