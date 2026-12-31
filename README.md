@@ -102,6 +102,14 @@ python to_csv.py <dataset ID> results.csv
 python to_csv.py <dataset ID> results.xlsx
 ```
 
+### Find complaints in perfect scores
+
+[complaints_in_top_scores.py](examples/complaints_in_top_scores.py) gets up to 50 reviews with a 10 for one hotel and counts what those guests still didn't like. Topics come from keyword searches, so read a few texts before you rely on the counts.
+
+```bash
+python complaints_in_top_scores.py "https://www.priceline.com/relax/at/11286903"
+```
+
 ## Use cases
 
 Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own. Every example stops at 50 reviews or fewer.
